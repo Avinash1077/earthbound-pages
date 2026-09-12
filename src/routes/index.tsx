@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import earthAsset from "@/assets/rotating-earth.png.asset.json";
+import earthTexture from "@/assets/earth-night.jpg.asset.json";
 import pageAsset from "@/assets/promethean-minds.png.asset.json";
 import staticOverlayAsset from "@/assets/static-overlay.png.asset.json";
 
@@ -37,7 +37,10 @@ function Index() {
         />
 
         <div className="showcase__earth" aria-hidden="true">
-          <img src={earthAsset.url} alt="" />
+          <div className="showcase__earth-track">
+            <img src={earthTexture.url} alt="" width={2048} height={1024} />
+            <img src={earthTexture.url} alt="" width={2048} height={1024} />
+          </div>
         </div>
 
         <img
