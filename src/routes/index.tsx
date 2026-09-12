@@ -33,6 +33,9 @@ function Index() {
         <img
           className="showcase__artwork"
           src={pageAsset.url}
+          fetchPriority="high"
+          loading="eager"
+          decoding="async"
           alt="Promethean Minds Research and Innovation Club, exploring artificial intelligence, cyber security, data science, robotics, space, biotech, interdisciplinary research, and sustainability."
         />
 
