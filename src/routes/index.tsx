@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import earthTexture from "@/assets/earth-night.jpg.asset.json";
-import pageAsset from "@/assets/promethean-minds.png.asset.json";
-import staticOverlayAsset from "@/assets/static-overlay.png.asset.json";
+import pageAsset from "@/assets/promethean-minds-bg.jpg.asset.json";
+import staticOverlayAsset from "@/assets/promethean-minds-overlay.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
