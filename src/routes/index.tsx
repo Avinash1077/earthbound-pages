@@ -1,24 +1,52 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// No head() here: the home route inherits title/description/og/twitter from
-// __root.tsx, and ships no og:image so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import earthAsset from "@/assets/rotating-earth.png.asset.json";
+import foregroundAsset from "@/assets/foreground.png.asset.json";
+import pageAsset from "@/assets/promethean-minds.png.asset.json";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Promethean Minds | Research & Innovation Club" },
+      {
+        name: "description",
+        content:
+          "Promethean Minds Research & Innovation Club explores ideas, research, and people building a brighter tomorrow.",
+      },
+      { property: "og:title", content: "Promethean Minds | Research & Innovation Club" },
+      {
+        property: "og:description",
+        content:
+          "Ideas, research, and people working together toward a brighter tomorrow.",
+      },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <main className="showcase" aria-label="Promethean Minds Research and Innovation Club">
+      <div className="showcase__stage">
+        <img
+          className="showcase__artwork"
+          src={pageAsset.url}
+          alt="Promethean Minds Research and Innovation Club, exploring artificial intelligence, cyber security, data science, robotics, space, biotech, interdisciplinary research, and sustainability."
+        />
+
+        <div className="showcase__earth" aria-hidden="true">
+          <img src={earthAsset.url} alt="" />
+        </div>
+
+        <img
+          className="showcase__foreground"
+          src={foregroundAsset.url}
+          alt=""
+          aria-hidden="true"
+        />
+      </div>
+    </main>
   );
 }
