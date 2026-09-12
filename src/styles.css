@@ -91,12 +91,35 @@
   border-radius: 50%;
 }
 
-.showcase__earth img {
-  display: block;
-  width: 100%;
+.showcase__earth::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 30%, transparent 55%, rgb(2 8 20 / 55%) 88%, rgb(1 5 14 / 85%) 100%),
+    radial-gradient(circle at 70% 78%, transparent 60%, rgb(2 8 20 / 35%) 100%);
+  box-shadow:
+    inset 0 0 12% 2% rgb(4 12 28 / 60%),
+    inset -4% -6% 14% 2% rgb(1 4 12 / 70%),
+    inset 3% 4% 10% 0 rgb(140 190 255 / 12%);
+  pointer-events: none;
+}
+
+.showcase__earth-track {
+  display: flex;
   height: 100%;
-  animation: earth-turn 70s linear infinite;
-  transform-origin: center;
+  width: 400%;
+  animation: earth-drift 60s linear infinite;
+  will-change: transform;
+}
+
+.showcase__earth-track img {
+  display: block;
+  width: 50%;
+  height: 100%;
+  object-fit: cover;
+  flex: none;
 }
 
 .showcase__overlay {
@@ -109,14 +132,14 @@
   pointer-events: none;
 }
 
-@keyframes earth-turn {
+@keyframes earth-drift {
   to {
-    transform: rotate(360deg);
+    transform: translateX(-50%);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .showcase__earth img {
+  .showcase__earth-track {
     animation: none;
   }
 }
