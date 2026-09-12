@@ -67,7 +67,7 @@
 .showcase__stage {
   position: relative;
   width: min(100vw, calc(100svh * 1366 / 768));
-  aspect-ratio: 1366 / 768;
+  aspect-ratio: 1672 / 941;
   overflow: hidden;
 }
 
