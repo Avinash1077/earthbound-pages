@@ -1,8 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import earthAsset from "@/assets/rotating-earth.png.asset.json";
-import foregroundAsset from "@/assets/foreground.png.asset.json";
 import pageAsset from "@/assets/promethean-minds.png.asset.json";
+import staticOverlayAsset from "@/assets/static-overlay.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -41,8 +41,8 @@ function Index() {
         </div>
 
         <img
-          className="showcase__foreground"
-          src={foregroundAsset.url}
+          className="showcase__overlay"
+          src={staticOverlayAsset.url}
           alt=""
           aria-hidden="true"
         />
